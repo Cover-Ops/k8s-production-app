@@ -1,0 +1,60 @@
+# Your app's image. The tag is required, and "latest" is refused: a rollback needs a fixed version to go back to.
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# The port the app listens on inside the container.
+port: 8080
+
+# Plain settings, and the name of a Secret you manage whose keys become environment variables.
+env: {}
+envFromSecret: ""
+
+# requests decide how many pods fit on a node, so they decide the bill. There is no CPU limit on purpose: it slows
+# the app down even when the node has CPU to spare. The memory limit equals the request, so a leak hits this pod only.
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 256Mi
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
+  cpuPercent: 70
+
+# readiness: may this pod get traffic? liveness: is it stuck, so restart it? Do not check a database in liveness.
+probes:
+  readinessPath: /healthz
+  livenessPath: /healthz
+  # How long a slow app may take to start before it is restarted.
+  startupSeconds: 60
+
+# Seconds a pod keeps serving after it is told to stop, while load balancers forget it; then how long it may finish.
+shutdown:
+  drainSeconds: 10
+  graceSeconds: 40
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  host: ""
+  className: ""
+  tlsSecret: ""
+  annotations: {}
+
+# For cloud permissions without keys, e.g. eks.amazonaws.com/role-arn on EKS.
+serviceAccountAnnotations: {}
+
+securityContext:
+  runAsUser: 10001
+  # false only if the app must write outside /tmp.
+  readOnlyRootFilesystem: true
+
+# Added to every resource and pod, e.g. team, for cost by team.
+labels: {}

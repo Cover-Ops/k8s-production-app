@@ -1,0 +1,11 @@
+apiVersion: v2
+name: k8s-production-app
+description: Run one web app or API on Kubernetes with the production settings teams add after an incident - requests and limits, probes, autoscaling, a disruption budget, zero-downtime deploys and a locked-down pod.
+type: application
+version: 0.1.0
+kubeVersion: ">=1.30.0-0"
+home: https://marketplace.coverops.dev
+sources:
+  - https://github.com/Cover-Ops/k8s-production-app
+annotations:
+  artifacthub.io/license: Apache-2.0

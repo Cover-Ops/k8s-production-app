@@ -1,0 +1,13 @@
+# podinfo, a small public demo app, so you can try the chart before you use your own image.
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  tag: 6.7.1
+port: 9898
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 64Mi }
+probes:
+  readinessPath: /readyz
+  livenessPath: /healthz
+labels:
+  team: platform
